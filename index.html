@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="toast" role="status"></div>
+
+  <!-- AUTH -->
+  <main id="auth-view" class="card narrow hidden">
+    <h1>💰 Expense Tracker</h1>
+    <div class="tabs">
+      <button data-auth="login" class="active">Login</button>
+      <button data-auth="register">Register</button>
+    </div>
+
+    <form id="login-form" novalidate>
+      <label>Username or email <input name="login" maxlength="190" required autocomplete="username"></label>
+      <label>Password <input name="password" type="password" maxlength="72" required autocomplete="current-password"></label>
+      <p class="msg"></p>
+      <button class="primary">Login</button>
+    </form>
+
+    <form id="register-form" class="hidden" novalidate>
+      <label>Username <input name="username" maxlength="30" required autocomplete="username"></label>
+      <label>Email <input name="email" type="email" maxlength="190" required autocomplete="email"></label>
+      <label>Password <input name="password" type="password" maxlength="72" required autocomplete="new-password"></label>
+      <small>8+ characters with at least one letter and one number.</small>
+      <p class="msg"></p>
+      <button class="primary">Create account</button>
+    </form>
+  </main>
+
+  <!-- APP -->
+  <div id="app-view" class="hidden">
+    <header>
+      <h1>💰 Expense Tracker</h1>
+      <div><span id="who"></span> <button id="logout">Logout</button></div>
+    </header>
+    <nav class="tabs">
+      <button data-tab="dash" class="active">Dashboard</button>
+      <button data-tab="expenses">Expenses</button>
+      <button data-tab="budgets">Budgets</button>
+      <button data-tab="categories">Categories</button>
+    </nav>
+
+    <!-- Dashboard -->
+    <section id="tab-dash" class="card">
+      <div class="row">
+        <label>Month <input type="month" id="dash-month"></label>
+      </div>
+      <div class="stats">
+        <div><small>Total spent</small><strong id="st-spent">0.00</strong></div>
+        <div><small>Total budget</small><strong id="st-budget">0.00</strong></div>
+        <div><small>Remaining</small><strong id="st-left">0.00</strong></div>
+      </div>
+      <div id="dash-list"></div>
+    </section>
+
+    <!-- Expenses -->
+    <section id="tab-expenses" class="card hidden">
+      <h2 id="exp-title">Add expense</h2>
+      <form id="expense-form" novalidate>
+        <input type="hidden" name="id">
+        <div class="grid">
+          <label>Category <select name="category_id" class="cat-select" required></select></label>
+          <label>Amount <input name="amount" inputmode="decimal" placeholder="0.00" required></label>
+          <label>Date <input name="expense_date" type="date" required></label>
+          <label>Description <input name="description" maxlength="255"></label>
+        </div>
+        <p class="msg"></p>
+        <button class="primary">Save</button>
+        <button type="button" id="exp-cancel" class="hidden">Cancel edit</button>
+      </form>
+
+      <h2>History</h2>
+      <div class="grid">
+        <label>Month <input type="month" id="f-month"></label>
+        <label>Category <select id="f-cat" class="cat-select-filter"></select></label>
+        <label>Search <input id="f-q" maxlength="100" placeholder="description..."></label>
+      </div>
+      <table>
+        <thead><tr><th>Date</th><th>Category</th><th>Description</th><th class="num">Amount</th><th></th></tr></thead>
+        <tbody id="exp-body"></tbody>
+      </table>
+      <div class="pager">
+        <button id="prev">‹ Prev</button><span id="page-info"></span><button id="next">Next ›</button>
+      </div>
+    </section>
+
+    <!-- Budgets -->
+    <section id="tab-budgets" class="card hidden">
+      <h2 id="bud-title">Set budget</h2>
+      <form id="budget-form" novalidate>
+        <input type="hidden" name="id">
+        <div class="grid">
+          <label>Category <select name="category_id" class="cat-select" required></select></label>
+          <label>Month <input name="month" type="month" required></label>
+          <label>Amount <input name="amount" inputmode="decimal" placeholder="0.00" required></label>
+        </div>
+        <p class="msg"></p>
+        <button class="primary">Save</button>
+        <button type="button" id="bud-cancel" class="hidden">Cancel edit</button>
+      </form>
+      <label>Show month <input type="month" id="bud-month"></label>
+      <table>
+        <thead><tr><th>Category</th><th class="num">Budget</th><th></th></tr></thead>
+        <tbody id="bud-body"></tbody>
+      </table>
+    </section>
+
+    <!-- Categories -->
+    <section id="tab-categories" class="card hidden">
+      <h2>Categories</h2>
+      <form id="category-form" class="row" novalidate>
+        <input name="name" maxlength="50" placeholder="New category" required>
+        <button class="primary">Add</button>
+      </form>
+      <p class="msg" id="cat-msg"></p>
+      <table>
+        <thead><tr><th>Name</th><th class="num">Expenses</th><th></th></tr></thead>
+        <tbody id="cat-body"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
